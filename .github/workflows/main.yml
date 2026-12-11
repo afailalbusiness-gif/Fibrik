@@ -24,6 +24,16 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
+      - name: Cache Gradle packages
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-
+
       - name: Build Web App (Auto-detect Vite/React or Single HTML)
         run: |
           if [ -f "package.json" ]; then
@@ -57,11 +67,11 @@ jobs:
           npx cap add android
           npx cap sync android
 
-      - name: Build Debug APK
+      - name: Build Debug APK (Rate-limit safe with retry)
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug --max-workers=2 --no-daemon || (sleep 15 && ./gradlew assembleDebug --max-workers=2 --no-daemon)
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
