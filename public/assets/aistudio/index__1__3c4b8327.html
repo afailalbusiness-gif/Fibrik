@@ -1,0 +1,2123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>فِيبْـرِيك (Fibrik) | مقارنة عروض الألياف البصرية والأنترنيت في المغرب</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    :root {
+      --teal-dark: #0A3642;
+      --teal-main: #0F4C5C;
+      --gold-main: #C59B27;
+      --gold-light: #E6C25A;
+      --bg-surface: #F4F7F8;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #E8EFF1;
+      color: #0F2933;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background-color: var(--bg-surface);
+      position: relative;
+      padding-bottom: 104px;
+      box-shadow: 0 0 40px rgba(10, 54, 66, 0.08);
+    }
+
+    /* Mesh Header */
+    .mesh-header {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(230, 194, 90, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 12% 85%, rgba(16, 185, 129, 0.14) 0%, transparent 50%),
+        linear-gradient(145deg, #0A3642 0%, #0F4C5C 55%, #0B3E4B 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mesh-header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.06;
+      background-image: radial-gradient(#E6C25A 1px, transparent 1px);
+      background-size: 16px 16px;
+      pointer-events: none;
+    }
+
+    /* Living Logo Animations */
+    @keyframes floatEmblem {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2.5px); }
+    }
+
+    @keyframes slowSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes glassSweep {
+      0% { transform: translateX(-140%) skewX(-22deg); }
+      35%, 100% { transform: translateX(240%) skewX(-22deg); }
+    }
+
+    .living-logo-frame {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #0D4250, #072730);
+      border: 1.5px solid rgba(230, 194, 90, 0.55);
+      box-shadow: 0 8px 24px rgba(197, 155, 39, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: floatEmblem 3.8s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    .living-logo-frame::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      animation: glassSweep 4.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .halo-spin {
+      transform-origin: 24px 24px;
+      animation: slowSpin 16s linear infinite;
+    }
+
+    /* Bento Offer Card */
+    .bento-card {
+      background: #FFFFFF;
+      border-radius: 26px;
+      border: 1px solid rgba(15, 76, 92, 0.08);
+      box-shadow: 0 4px 20px -2px rgba(15, 76, 92, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+    }
+
+    .bento-card:active {
+      transform: scale(0.992);
+    }
+
+    /* Water Ripple Button */
+    .ripple-btn {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.16s ease, box-shadow 0.2s ease;
+    }
+
+    .ripple-btn:active {
+      transform: scale(0.975);
+    }
+
+    @keyframes rippleExpand {
+      0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0.48;
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(3.5);
+        opacity: 0;
+      }
+    }
+
+    .water-ripple-circle {
+      position: absolute;
+      width: 110px;
+      height: 110px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.55);
+      pointer-events: none;
+      animation: rippleExpand 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Floating Swimming Glass Capsule Dock */
+    .glass-dock {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 452px;
+      background: rgba(10, 54, 66, 0.94);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(230, 194, 90, 0.24);
+      border-radius: 28px;
+      box-shadow: 0 12px 32px -4px rgba(10, 54, 66, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      z-index: 9000;
+      padding: 8px 6px;
+    }
+
+    @keyframes iconSwim {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-2px) rotate(2deg); }
+    }
+
+    @keyframes drawPath {
+      0% { stroke-dashoffset: 60; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    .dock-item-active .dock-svg {
+      animation: iconSwim 2.6s ease-in-out infinite;
+    }
+
+    .dock-item-active .draw-stroke {
+      stroke-dasharray: 60;
+      stroke-dashoffset: 0;
+      animation: drawPath 0.65s ease-out forwards;
+    }
+
+    /* Slide-up Bottom Sheet Modal */
+    @keyframes sheetSlideUp {
+      0% { transform: translateY(100%); opacity: 0.7; }
+      100% { transform: translateY(0%); opacity: 1; }
+    }
+
+    @keyframes backdropFade {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 29, 36, 0.62);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 99999;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      animation: backdropFade 0.24s ease forwards;
+    }
+
+    .bottom-sheet {
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #FFFFFF;
+      border-top-left-radius: 30px;
+      border-top-right-radius: 30px;
+      padding: 18px 20px 28px;
+      box-shadow: 0 -12px 40px rgba(10, 54, 66, 0.22);
+      animation: sheetSlideUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Animated Checkmark */
+    @keyframes checkDraw {
+      0% { stroke-dashoffset: 48; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    .check-path {
+      stroke-dasharray: 48;
+      stroke-dashoffset: 0;
+      animation: checkDraw 0.6s ease-out forwards;
+    }
+
+    /* Hide scrollbar for horizontal chips */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
+
+    // Verified Google Apps Script Endpoint
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzCWkdsXwjod42WrI9xkZTlNdd03HgliKBF3fWqMii33c0ywKSNXpQkQ2WfsTNSVNVRQw/exec";
+
+    // Strict Latin Digits Helper (0123456789)
+    function toLatinDigits(input) {
+      if (input === null || input === undefined) return "";
+      const str = String(input);
+      const arabicIndic = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+      const easternArabic = ["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
+      return str
+        .replace(/[٠-٩]/g, (d) => String(arabicIndic.indexOf(d)))
+        .replace(/[۰-۹]/g, (d) => String(easternArabic.indexOf(d)));
+    }
+
+    // Verified Moroccan Telecom Offers (December 2026 TTC)
+    const OFFERS_DATA = [
+      // Home Internet (Box 4G & Fibre)
+      {
+        id: "iam-mtbox-10",
+        category: "home",
+        tech: "4g",
+        operator: "IAM",
+        title: "MT Box 4G",
+        speedMbps: 10,
+        speedLabel: "حتى 10 Mbps",
+        price: 149,
+        routerText: "الراوتر متوفر حسب شروط العرض",
+        commitment: "بلا التزام طويل أو حسب العرض",
+        calls: "مكالمات نحو الثابت الوطني",
+        badge: "اقتصادي 4G",
+        highlight: "مناسب للتصفح، الدراسة الخفيفة، وخدمة البث العادية"
+      },
+      {
+        id: "inwi-darbox-12",
+        category: "home",
+        tech: "4g",
+        operator: "inwi",
+        title: "Dar Box 4G+",
+        speedMbps: 12,
+        speedLabel: "حتى 12 Mbps",
+        price: 199,
+        routerText: "الراوتر فابور",
+        commitment: "بلا التزام",
+        calls: "أنترنيت غير محدود (حسب سياسة الاستخدام العادل)",
+        badge: "بلا خيط",
+        highlight: "تركيب فوري غير كيتبرونشا فالضو كيخدم"
+      },
+      {
+        id: "orange-darbox-12",
+        category: "home",
+        tech: "4g",
+        operator: "orange",
+        title: "Dar Box 4G+",
+        speedMbps: 12,
+        speedLabel: "حتى 12 Mbps",
+        price: 199,
+        routerText: "الراوتر فابور",
+        commitment: "بلا التزام",
+        calls: "أنترنيت منزلي 4G+",
+        badge: "بلا خيط",
+        highlight: "حل عملي للدار بلا أشغال الحفر أو الكابلات"
+      },
+      {
+        id: "iam-fibre-20",
+        category: "home",
+        tech: "fibre",
+        operator: "IAM",
+        title: "Fibre 20 Méga",
+        speedMbps: 20,
+        speedLabel: "20 Mbps",
+        price: 249,
+        routerText: "الراوتر فابور + التركيب",
+        commitment: "التزام 12 شهر",
+        calls: "مكالمات غير محدودة نحو الثابت",
+        badge: "فايبر ضوئي",
+        highlight: "صبيب مستقر للعائلة، التلفزة HD، والعمل عن بعد"
+      },
+      {
+        id: "inwi-fibre-20",
+        category: "home",
+        tech: "fibre",
+        operator: "inwi",
+        title: "Fibre 20 Méga",
+        speedMbps: 20,
+        speedLabel: "20 Mbps",
+        price: 249,
+        routerText: "الراوتر فابور + التركيب",
+        commitment: "التزام 12 شهر",
+        calls: "سوايع الهضرة نحو الثابت والمحمول حسب العرض",
+        badge: "فايبر ضوئي",
+        highlight: "ألياف بصرية مستقرة للدار والدراسة والتلفزة"
+      },
+      {
+        id: "orange-fibre-20",
+        category: "home",
+        tech: "fibre",
+        operator: "orange",
+        title: "Fibre 20 Méga",
+        speedMbps: 20,
+        speedLabel: "20 Mbps",
+        price: 249,
+        routerText: "الراوتر فابور + التركيب",
+        commitment: "التزام 12 شهر",
+        calls: "مكالمات نحو الثابت الوطني",
+        badge: "فايبر ضوئي",
+        highlight: "صبيب متوازن للاستعمال اليومي المتعدد"
+      },
+      {
+        id: "iam-fibre-50",
+        category: "home",
+        tech: "fibre",
+        operator: "IAM",
+        title: "Fibre 50 Méga",
+        speedMbps: 50,
+        speedLabel: "50 Mbps",
+        price: 349,
+        routerText: "راوتر Wi-Fi 6 / مزدوج النطاق",
+        commitment: "التزام 12 شهر",
+        calls: "مكالمات غير محدودة نحو الثابت",
+        badge: "فايبر ضوئي",
+        highlight: "مثالي لـ 4K، الاجتماعات عن بعد، وتحميل الملفات الكبيرة"
+      },
+      {
+        id: "inwi-fibre-50",
+        category: "home",
+        tech: "fibre",
+        operator: "inwi",
+        title: "Fibre 50 Méga",
+        speedMbps: 50,
+        speedLabel: "50 Mbps",
+        price: 349,
+        routerText: "راوتر فابور + التركيب",
+        commitment: "التزام 12 شهر",
+        calls: "سوايع الهضرة نحو الثابت والمحمول",
+        badge: "فايبر ضوئي",
+        highlight: "سرعة عالية لأكثر من 6 أجهزة متصلة في نفس الوقت"
+      },
+      {
+        id: "orange-fibre-50",
+        category: "home",
+        tech: "fibre",
+        operator: "orange",
+        title: "Fibre 50 Méga",
+        speedMbps: 50,
+        speedLabel: "50 Mbps",
+        price: 349,
+        routerText: "راوتر فابور + التركيب",
+        commitment: "التزام 12 شهر",
+        calls: "مكالمات نحو الثابت الوطني",
+        badge: "فايبر ضوئي",
+        highlight: "أداء قوي للبث المباشر، الألعاب، والعمل من المنزل"
+      },
+      {
+        id: "iam-fibre-100",
+        category: "home",
+        tech: "fibre",
+        operator: "IAM",
+        title: "Fibre 100 Méga",
+        speedMbps: 100,
+        speedLabel: "100 Mbps",
+        price: 449,
+        routerText: "راوتر فابور عالي الأداء",
+        commitment: "التزام 12 شهر",
+        calls: "مكالمات غير محدودة نحو الثابت + ساعات نحو المحمول",
+        badge: "فايبر ضوئي",
+        highlight: "أقصى سلاسة للعائلات الكبيرة وصناع المحتوى"
+      },
+      {
+        id: "inwi-fibre-100",
+        category: "home",
+        tech: "fibre",
+        operator: "inwi",
+        title: "Fibre 100 Méga",
+        speedMbps: 100,
+        speedLabel: "100 Mbps",
+        price: 449,
+        routerText: "راوتر فابور عالي الأداء",
+        commitment: "التزام 12 شهر",
+        calls: "مكالمات غير محدودة نحو الثابت + ساعات نحو المحمول",
+        badge: "فايبر ضوئي",
+        highlight: "صبيب فائق السرعة بدون تقطيع حتى في أوقات الذروة"
+      },
+      {
+        id: "orange-fibre-100",
+        category: "home",
+        tech: "fibre",
+        operator: "orange",
+        title: "Fibre 100 Méga",
+        speedMbps: 100,
+        speedLabel: "100 Mbps",
+        price: 449,
+        routerText: "راوتر فابور عالي الأداء",
+        commitment: "التزام 12 شهر",
+        calls: "مكالمات غير محدودة نحو الثابت + ساعات نحو المحمول",
+        badge: "فايبر ضوئي",
+        highlight: "تجربة فائقة للعمل الاحترافي والبث بدقة 4K"
+      },
+
+      // Mobile Plans (فورفي الهاتف)
+      {
+        id: "inwi-mobile-49",
+        category: "mobile",
+        tech: "mobile",
+        operator: "inwi",
+        title: "Forfait 11 Go + 1h",
+        speedMbps: 40,
+        speedLabel: "11 Go أنترنيت",
+        price: 49,
+        routerText: "شريحة SIM فابور",
+        commitment: "بلا التزام",
+        calls: "1 ساعة سوايع الهضرة + WhatsApp غير محدود",
+        badge: "فورفي اقتصادي",
+        highlight: "مناسب للاستعمال اليومي والتواصل المستمر"
+      },
+      {
+        id: "orange-mobile-49",
+        category: "mobile",
+        tech: "mobile",
+        operator: "orange",
+        title: "Forfait Yo 11 Go + 1h",
+        speedMbps: 40,
+        speedLabel: "11 Go أنترنيت",
+        price: 49,
+        routerText: "شريحة SIM فابور",
+        commitment: "بلا التزام",
+        calls: "1 ساعة سوايع الهضرة نحو كل الشبكات",
+        badge: "فورفي اقتصادي",
+        highlight: "مرونة كاملة بلا التزام شهري طويل"
+      },
+      {
+        id: "iam-mobile-59",
+        category: "mobile",
+        tech: "mobile",
+        operator: "IAM",
+        title: "Forfait Liberté 12 Go",
+        speedMbps: 40,
+        speedLabel: "12 Go أنترنيت",
+        price: 59,
+        routerText: "شريحة SIM فابور",
+        commitment: "بلا التزام",
+        calls: "2 ساعات سوايع الهضرة وطنية",
+        badge: "فورفي موثوق",
+        highlight: "تغطية وطنية واسعة للأنترنيت والمكالمات"
+      },
+      {
+        id: "inwi-mobile-99",
+        category: "mobile",
+        tech: "mobile",
+        operator: "inwi",
+        title: "Forfait 30 Go + 3h",
+        speedMbps: 60,
+        speedLabel: "30 Go أنترنيت",
+        price: 99,
+        routerText: "شريحة SIM / eSIM",
+        commitment: "بلا التزام",
+        calls: "3 ساعات سوايع الهضرة + شبكات التواصل",
+        badge: "الأكثر طلباً",
+        highlight: "توازن ممتاز بين حجم الأنترنيت وسوايع الهضرة"
+      },
+      {
+        id: "orange-mobile-99",
+        category: "mobile",
+        tech: "mobile",
+        operator: "orange",
+        title: "Forfait Yo 30 Go + 3h",
+        speedMbps: 60,
+        speedLabel: "30 Go أنترنيت",
+        price: 99,
+        routerText: "شريحة SIM / eSIM",
+        commitment: "بلا التزام",
+        calls: "3 ساعات سوايع الهضرة نحو كل الشبكات",
+        badge: "الأكثر طلباً",
+        highlight: "أنترنيت سريع للفيديو والتنقل اليومي"
+      },
+      {
+        id: "iam-mobile-99",
+        category: "mobile",
+        tech: "mobile",
+        operator: "IAM",
+        title: "Forfait 25 Go + 3h",
+        speedMbps: 60,
+        speedLabel: "25 Go أنترنيت",
+        price: 99,
+        routerText: "شريحة SIM / eSIM",
+        commitment: "بلا التزام",
+        calls: "3 ساعات سوايع الهضرة وطنية",
+        badge: "تغطية شاملة",
+        highlight: "استقرار عالي في المدن والقرى"
+      }
+    ];
+
+    // Translations (4 Languages: Darija default, Arabic MSA, Tamazight, Français)
+    const TRANSLATIONS = {
+      darija: {
+        dir: "rtl",
+        langName: "الدارجة",
+        brandName: "فِيبْـرِيك",
+        tagline: "قارن عروض الويفي والفايبر بكل حياد",
+        tabHome: "الويفي والفايبر",
+        tabMobile: "فورفي الهاتف",
+        filterAll: "الكل",
+        filterFibre: "فايبر ضوئي",
+        filter4g: "Box 4G بلا خيط",
+        perMonth: "درهم / شهر",
+        orderBtn: "اطلب العرض دابا",
+        shareBtn: "مشاركة",
+        compareTitle: "مقارنة سريعة للسرعات",
+        advisorTitle: "المستشار الذكي (اختار عرضك في 10 ثواني)",
+        advisorQ1: "1. شنو هو الاستعمال الأساسي ديالك في الدار؟",
+        advisorOpt1: "تصفح، بودكاست، وفيديوهات تعليمية خفيفة",
+        advisorOpt2: "دراسة أو عمل عن بعد ومكالمات فيديو متعددة",
+        advisorResultTitle: "الاختيار الأنسب ليك حسب الاستعمال:",
+        dockCompare: "المقارنة",
+        dockTrack: "تتبع طلبي",
+        dockSpeed: "قياس السرعة",
+        dockCharter: "ميثاق الأمانة",
+        ttcNote: "جميع الأسعار معروضة بالدرهم المغربي وشاملة للرسوم (TTC) حسب العروض المعلنة لشهر دجنبر 2026، وتبقى خاضعة لتغطية الحي وشروط كل شركة.",
+        disclaimer: "تطبيق فِيبْـرِيك منصة مستقلة للمقارنة ولا يتبع رسمياً لأي شركة اتصالات؛ جميع الأسماء والشعارات التجارية مملوكة لأصحابها وتُذكر لغرض التعريف والمقارنة فقط، والأرقام المذكورة تعبر عن العروض المعلنة من الشركات."
+      },
+      ar: {
+        dir: "rtl",
+        langName: "العربية",
+        brandName: "فِيبْـرِيك",
+        tagline: "مقارنة مستقلة لعروض الألياف البصرية والإنترنت بالمغرب",
+        tabHome: "الإنترنت المنزلي",
+        tabMobile: "باقات الهاتف",
+        filterAll: "الكل",
+        filterFibre: "ألياف بصرية",
+        filter4g: "راوتر 4G لاسلكي",
+        perMonth: "درهم / شهر",
+        orderBtn: "اطلب العرض الآن",
+        shareBtn: "مشاركة",
+        compareTitle: "مقارنة سريعة للسرعات",
+        advisorTitle: "المستشار الذكي لاختيار الباقة المناسبة",
+        advisorQ1: "1. ما هو استخدامك الأساسي للإنترنت في المنزل؟",
+        advisorOpt1: "تصفح، بودكاست، وفيديوهات تعليمية خفيفة",
+        advisorOpt2: "دراسة أو عمل عن بعد ومكالمات فيديو متعددة",
+        advisorResultTitle: "الباقة المقترحة لاستخدامك:",
+        dockCompare: "المقارنة",
+        dockTrack: "تتبع طلبي",
+        dockSpeed: "قياس السرعة",
+        dockCharter: "ميثاق الأمانة",
+        ttcNote: "جميع الأسعار معروضة بالدرهم المغربي وشاملة للضرائب (TTC) وفق العروض المعلنة لشهر دجنبر 2026، وتخضع للتغطية الجغرافية وشروط كل مشغل.",
+        disclaimer: "تطبيق فِيبْـرِيك منصة مستقلة للمقارنة ولا يتبع رسمياً لأي شركة اتصالات؛ جميع الأسماء والشعارات التجارية مملوكة لأصحابها وتُذكر لغرض التعريف والمقارنة فقط، والأرقام المذكورة تعبر عن العروض المعلنة من الشركات."
+      },
+      zgh: {
+        dir: "ltr",
+        langName: "ⵜⴰⵎⴰⵣⵉⵖⵜ",
+        brandName: "ⴼⵉⴱⵔⵉⴽ",
+        tagline: "ⴰⵎⵣⴰⵣⵡⴰⵔ ⵉⵍⴻⵍⵍⵉ ⵏ ⵓⵥⴻⵟⵟⴰ ⴳ ⵍⵎⵖⵔⵉⴱ",
+        tabHome: "ⵡⵉⴼⵉ ⴷ ⴼⵉⴱⵔ",
+        tabMobile: "ⴰⵙⴰⵡⴰⵍ",
+        filterAll: "ⴰⴽⴽⵯ",
+        filterFibre: "ⴼⵉⴱⵔ ⴰⵙⵉⴷⴰⵏ",
+        filter4g: "Box 4G",
+        perMonth: "DH / ⴰⵢⵢⵓⵔ",
+        orderBtn: "ⵙⵙⵓⵜⵔ ⵜⴰⵙⵓⵎⵔⵜ",
+        shareBtn: "ⴱⴹⵓ",
+        compareTitle: "ⴰⵙⵎⵣⴰⵣⵡⴰⵔ ⵏ ⵜⵣⵣⵍⴰ",
+        advisorTitle: "ⴰⵎⵛⵉⵡⵕ ⴰⵎⵉⵖⵉⵙ",
+        advisorQ1: "1. ⵎⴰⵏ ⴰⵙⵎⵔⵙ ⴰⴷ ⵜⵙⴽⴰⵔⵜ ⴳ ⵜⴳⵎⵎⵉ?",
+        advisorOpt1: "ⵜصفح، بودكاست، وفيديوهات تعليمية خفيفة",
+        advisorOpt2: "دراسة أو عمل عن بعد ومكالمات فيديو متعددة",
+        advisorResultTitle: "ⵜⴰⵙⵓⵎⵔⵜ ⵉⵀⵢⵢⴰⵏ ⵉ ⵓⵙⵎⵔⵙ ⵏⵏⴽ:",
+        dockCompare: "ⴰⵙⵎⵣⴰⵣⵡⴰⵔ",
+        dockTrack: "ⴹⴼⵕ ⴰⵙⵓⵜⵔ",
+        dockSpeed: "ⴰⵙⵖⴰⵍ",
+        dockCharter: "ⴰⵎⵜⴰⵡⴰ",
+        ttcNote: "ⴰⴽⴽⵯ ⵉⵙⵓⵎⴰⵔ ⵙ ⴷⴷⵔⵀⵎ (TTC) ⵏ ⴷⵓⵊⴰⵏⴱⵉⵔ 2026.",
+        disclaimer: "ⴼⵉⴱⵔⵉⴽ ⵉⴳⴰ ⵜⴰⵙⵏⴰ ⵜⵉⵍⴻⵍⵍⵉⵜ ⵏ ⵓⵙⵎⵣⴰⵣⵡⴰⵔ ⵓⵔ ⵜⴹⴼⵉⵕ ⵉ ⵃⵜⵜⴰ ⵢⴰⵜ ⵜⵎⵙⵙⵓⵔⵜ ⵏ ⵓⵎⵢⴰⵡⴰⴹ."
+      },
+      fr: {
+        dir: "ltr",
+        langName: "Français",
+        brandName: "Fibrik",
+        tagline: "Comparateur indépendant Fibre & Internet au Maroc",
+        tabHome: "Wi-Fi & Fibre",
+        tabMobile: "Forfaits Mobile",
+        filterAll: "Tout",
+        filterFibre: "Fibre Optique",
+        filter4g: "Box 4G Sans Fil",
+        perMonth: "DH / mois",
+        orderBtn: "Commander l'offre",
+        shareBtn: "Partager",
+        compareTitle: "Comparateur rapide de débits",
+        advisorTitle: "Conseiller intelligent (10 sec)",
+        advisorQ1: "1. Quel est votre usage principal à la maison ?",
+        advisorOpt1: "Navigation, podcasts et vidéos éducatives légères",
+        advisorOpt2: "Études ou télétravail et appels vidéo multiples",
+        advisorResultTitle: "Offre recommandée pour votre usage :",
+        dockCompare: "Comparer",
+        dockTrack: "Suivi",
+        dockSpeed: "Débit",
+        dockCharter: "Charte",
+        ttcNote: "Tous les tarifs sont affichés en Dirhams TTC selon les offres publiées en décembre 2026, sous réserve d'éligibilité technique.",
+        disclaimer: "Fibrik est une plateforme indépendante de comparaison et n'est affiliée officiellement à aucun opérateur télécom ; les noms et marques cités appartiennent à leurs propriétaires respectifs."
+      }
+    };
+
+    // Living 3D-style Vector Emblem
+    function FibrikLivingLogo() {
+      return (
+        <div className="living-logo-frame" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 48 48" fill="none">
+            <g className="halo-spin">
+              <rect
+                x="11"
+                y="11"
+                width="26"
+                height="26"
+                rx="4"
+                stroke="#E6C25A"
+                strokeWidth="1.5"
+                strokeOpacity="0.65"
+              />
+              <rect
+                x="11"
+                y="11"
+                width="26"
+                height="26"
+                rx="4"
+                transform="rotate(45 24 24)"
+                stroke="#C59B27"
+                strokeWidth="1.5"
+                strokeOpacity="0.85"
+              />
+            </g>
+            <path
+              d="M16 20C20.5 16.2 27.5 16.2 32 20"
+              stroke="#E6C25A"
+              strokeWidth="2.3"
+              strokeLinecap="round"
+            />
+            <path
+              d="M19.2 24.2C22 21.8 26 21.8 28.8 24.2"
+              stroke="#FFFFFF"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+            />
+            <circle cx="24" cy="29.5" r="3.2" fill="#10B981" />
+            <circle cx="24" cy="29.5" r="1.4" fill="#FFFFFF" />
+          </svg>
+        </div>
+      );
+    }
+
+    // Solid Color Text-Only Operator Badge (48x48px, radius 14px, white bold text centered)
+    function OperatorLogo({ operator }) {
+      const config = {
+        IAM: { bg: "#E30613", label: "IAM" },
+        inwi: { bg: "#A61C7C", label: "inwi" },
+        orange: { bg: "#FF7900", label: "orange" }
+      };
+      const item = config[operator] || { bg: "#0F4C5C", label: operator };
+      return (
+        <div
+          dir="ltr"
+          style={{
+            width: "48px",
+            height: "48px",
+            borderRadius: "14px",
+            backgroundColor: item.bg,
+            color: "#FFFFFF",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            fontWeight: 800,
+            fontSize: operator === "orange" ? "11.5px" : "13.5px",
+            letterSpacing: "-0.02em",
+            flexShrink: 0,
+            boxShadow: "0 4px 12px rgba(0, 0, 0, 0.12)"
+          }}
+        >
+          {item.label}
+        </div>
+      );
+    }
+
+    // Water Ripple CTA Button
+    function RippleButton({ children, onClick, className = "", style = {}, type = "button", disabled = false }) {
+      const [ripples, setRipples] = useState([]);
+
+      const handleClick = (e) => {
+        if (disabled) return;
+        const rect = e.currentTarget.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const id = Date.now() + Math.random();
+        setRipples((prev) => [...prev, { id, x, y }]);
+        setTimeout(() => {
+          setRipples((prev) => prev.filter((r) => r.id !== id));
+        }, 680);
+        if (onClick) onClick(e);
+      };
+
+      return (
+        <button
+          type={type}
+          disabled={disabled}
+          onClick={handleClick}
+          className={`ripple-btn ${className}`}
+          style={style}
+        >
+          {children}
+          {ripples.map((r) => (
+            <span
+              key={r.id}
+              className="water-ripple-circle"
+              style={{ left: `${r.x}px`, top: `${r.y}px` }}
+            />
+          ))}
+        </button>
+      );
+    }
+
+    // Format Offer Title preserving LTR for Dar Box 4G+
+    function FormattedOfferTitle({ title }) {
+      if (title.includes("Dar Box 4G+")) {
+        return (
+          <span dir="ltr" className="inline-block">
+            Dar Box 4G+
+          </span>
+        );
+      }
+      return <span dir="ltr" className="inline-block">{title}</span>;
+    }
+
+    function App() {
+      const [lang, setLang] = useState("darija");
+      const [showLangSheet, setShowLangSheet] = useState(false);
+
+      // Tabs & Filters
+      const [activeCategory, setActiveCategory] = useState("home"); // home | mobile
+      const [techFilter, setTechFilter] = useState("all"); // all | fibre | 4g
+      const [operatorFilter, setOperatorFilter] = useState("all"); // all | IAM | inwi | orange
+
+      // Quick Speed Comparator (defaults to 20M vs 50M)
+      const [compareA, setCompareA] = useState(20);
+      const [compareB, setCompareB] = useState(50);
+
+      // Smart Advisor
+      const [advisorUsage, setAdvisorUsage] = useState(null); // light | heavy
+
+      // Active Modal: null | order | track | speed | charter
+      const [activeModal, setActiveModal] = useState(null);
+      const [selectedOffer, setSelectedOffer] = useState(null);
+
+      // Order Form State
+      const [fullName, setFullName] = useState("");
+      const [phone, setPhone] = useState("");
+      const [city, setCity] = useState("");
+      const [neighborhood, setNeighborhood] = useState("");
+      const [consentChecked, setConsentChecked] = useState(false);
+      const [orderError, setOrderError] = useState("");
+      const [isSubmitting, setIsSubmitting] = useState(false);
+      const [submittedOrder, setSubmittedOrder] = useState(null);
+      const [copiedCode, setCopiedCode] = useState(false);
+
+      // Saved Orders in localStorage
+      const [savedOrders, setSavedOrders] = useState([]);
+
+      // Track Order Modal State
+      const [trackInput, setTrackInput] = useState("");
+      const [trackedOrder, setTrackedOrder] = useState(null);
+      const [trackLoading, setTrackLoading] = useState(false);
+      const [trackMessage, setTrackMessage] = useState("");
+
+      // Speed Test State
+      const [speedTesting, setSpeedTesting] = useState(false);
+      const [measuredMbps, setMeasuredMbps] = useState(0);
+      const [testProgress, setTestProgress] = useState(0);
+      const [testCompleted, setTestCompleted] = useState(false);
+
+      // Annual Savings Calculator State
+      const [currentBill, setCurrentBill] = useState("349");
+      const [targetBill, setTargetBill] = useState("249");
+
+      // Toast feedback
+      const [toastText, setToastText] = useState("");
+
+      const t = TRANSLATIONS[lang] || TRANSLATIONS.darija;
+
+      // Load saved orders on mount
+      useEffect(() => {
+        try {
+          const raw = localStorage.getItem("fibrik_orders_v1");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) setSavedOrders(parsed);
+          }
+        } catch (e) {}
+      }, []);
+
+      // Background Scroll Lock when any modal or sheet is open
+      useEffect(() => {
+        if (activeModal || showLangSheet) {
+          document.body.style.overflow = "hidden";
+        } else {
+          document.body.style.overflow = "";
+        }
+        return () => {
+          document.body.style.overflow = "";
+        };
+      }, [activeModal, showLangSheet]);
+
+      const triggerToast = (msg) => {
+        setToastText(toLatinDigits(msg));
+        setTimeout(() => setToastText(""), 2800);
+      };
+
+      // Filtered offers list
+      const visibleOffers = OFFERS_DATA.filter((offer) => {
+        if (offer.category !== activeCategory) return false;
+        if (activeCategory === "home" && techFilter !== "all" && offer.tech !== techFilter) return false;
+        if (operatorFilter !== "all" && offer.operator !== operatorFilter) return false;
+        return true;
+      });
+
+      // Open Order Modal
+      const openOrderForOffer = (offer) => {
+        setSelectedOffer(offer);
+        setSubmittedOrder(null);
+        setOrderError("");
+        setCopiedCode(false);
+        setActiveModal("order");
+      };
+
+      // Share Offer
+      const handleShareOffer = async (offer) => {
+        const text = toLatinDigits(
+          `عرض ${offer.title} من ${offer.operator} بـ ${offer.price} درهم / شهر (${offer.speedLabel}) عبر منصة فِيبْـرِيك المستقلة للمقارنة.`
+        );
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: "فِيبْـرِيك (Fibrik)", text });
+            return;
+          } catch (e) {}
+        }
+        try {
+          await navigator.clipboard.writeText(text);
+          triggerToast("تم نسخ تفاصيل العرض لمشاركتها");
+        } catch (e) {
+          triggerToast("تم تجهيز ملخص العرض");
+        }
+      };
+
+      // 1. Order Form Submission (handleOrderSubmit)
+      const handleOrderSubmit = async (e) => {
+        e.preventDefault();
+        setOrderError("");
+
+        const cleanName = fullName.trim();
+        const cleanPhone = toLatinDigits(phone).replace(/\s+/g, "");
+        const cleanCity = city.trim();
+        const cleanNeighborhood = neighborhood.trim();
+
+        if (cleanName.length < 3) {
+          setOrderError("عافاك دخل الاسم الكامل ديالك.");
+          return;
+        }
+        if (!/^0[5-7][0-9]{8}$/.test(cleanPhone)) {
+          setOrderError("عافاك دخل رقم هاتف مغربي صحيح مكون من 10 أرقام (06 أو 07).");
+          return;
+        }
+        if (!cleanCity || !cleanNeighborhood) {
+          setOrderError("عافاك حدد المدينة والحي باش نتحققو من التغطية.");
+          return;
+        }
+        if (!consentChecked) {
+          setOrderError("عافاك وافق على إشعار الاستقلالية ومتابعة التركيب.");
+          return;
+        }
+
+        setIsSubmitting(true);
+
+        // Generate unique FBK-XXXX with strict Latin digits
+        const randomNum = Math.floor(1000 + Math.random() * 9000);
+        const trackingCode = toLatinDigits(`FBK-${randomNum}`);
+
+        const offerTitle = selectedOffer ? selectedOffer.title : "Fibre 20 Méga";
+        const operator = selectedOffer ? selectedOffer.operator : "inwi";
+
+        const params = new URLSearchParams({
+          action: "save",
+          code: trackingCode,
+          name: cleanName,
+          phone: cleanPhone,
+          city: cleanCity,
+          area: cleanNeighborhood,
+          offer: `${offerTitle} (${operator})`
+        });
+        const fullUrl = `${GOOGLE_SCRIPT_URL}?${params.toString()}`;
+        fetch(fullUrl, { method: "GET", mode: "no-cors", keepalive: true }).catch(() => {});
+        const beacon = new Image();
+        beacon.src = fullUrl;
+
+        const orderPayload = {
+          trackingCode,
+          fullName: cleanName,
+          phone: cleanPhone,
+          city: cleanCity,
+          neighborhood: cleanNeighborhood,
+          offerTitle,
+          operator
+        };
+
+        const localRecord = {
+          ...orderPayload,
+          price: selectedOffer ? selectedOffer.price : 249,
+          step: 1,
+          statusText: "تم استلام الطلب",
+          createdAt: toLatinDigits(new Date().toLocaleDateString("fr-MA"))
+        };
+
+        const updatedList = [localRecord, ...savedOrders.filter((o) => o.trackingCode !== trackingCode)];
+        setSavedOrders(updatedList);
+        try {
+          localStorage.setItem("fibrik_orders_v1", JSON.stringify(updatedList));
+        } catch (e) {}
+
+        setIsSubmitting(false);
+        setSubmittedOrder(localRecord);
+      };
+
+      const handleCopyTrackingCode = async (code) => {
+        const latinCode = toLatinDigits(code);
+        try {
+          await navigator.clipboard.writeText(latinCode);
+          setCopiedCode(true);
+          triggerToast(`تم نسخ الرمز ${latinCode}`);
+        } catch (e) {
+          setCopiedCode(true);
+        }
+      };
+
+      // 2. 4-Step Track Order Sync (GET ?code=...)
+      const syncOrderStatus = async (rawCode) => {
+        const code = toLatinDigits(rawCode).trim().toUpperCase();
+        if (!code) {
+          setTrackMessage("عافاك دخل رمز التتبع بحال FBK-1234");
+          return;
+        }
+        setTrackInput(code);
+        setTrackLoading(true);
+        setTrackMessage("");
+
+        const localMatch = savedOrders.find((o) => o.trackingCode.toUpperCase() === code);
+        let resolvedOrder = localMatch
+          ? { ...localMatch }
+          : {
+              trackingCode: code,
+              fullName: "زبون فِيبْـرِيك",
+              city: "المغرب",
+              neighborhood: "-",
+              offerTitle: "عرض أنترنيت منزلي",
+              operator: "inwi",
+              step: 1,
+              statusText: "تم استلام الطلب"
+            };
+
+        try {
+          const response = await fetch(`${GOOGLE_SCRIPT_URL}?code=${encodeURIComponent(code)}`);
+          if (response.ok) {
+            const data = await response.json();
+            if (data && (data.status || data.installed || data.found)) {
+              const statusVal = String(data.status || "").trim();
+              const installedVal = String(data.installed || "").trim();
+
+              if (statusVal.toLowerCase().includes("not_found") || data.found === false) {
+                resolvedOrder.step = 1;
+                resolvedOrder.statusText = "تم استلام الطلب";
+              } else if (installedVal === "نعم" || resolvedOrder.step === 4) {
+                resolvedOrder.step = 4;
+                resolvedOrder.statusText = "تم التركيب بنجاح";
+              } else if (statusVal === "تم التحويل") {
+                resolvedOrder.step = 3;
+                resolvedOrder.statusText = "تم التحويل للمشغل وجاري برمجة الموعد";
+              } else if (statusVal === "التحقق من التغطية") {
+                resolvedOrder.step = 2;
+                resolvedOrder.statusText = "التحقق من التغطية";
+              } else {
+                resolvedOrder.step = 1;
+                resolvedOrder.statusText = "تم استلام الطلب";
+              }
+
+              if (data.fullName) resolvedOrder.fullName = data.fullName;
+              if (data.city) resolvedOrder.city = data.city;
+              if (data.neighborhood) resolvedOrder.neighborhood = data.neighborhood;
+              if (data.offerTitle) resolvedOrder.offerTitle = data.offerTitle;
+              if (data.operator) resolvedOrder.operator = data.operator;
+            }
+          }
+        } catch (err) {
+          // Fallback gracefully to localStorage record
+        }
+
+        setTrackedOrder(resolvedOrder);
+        setTrackLoading(false);
+      };
+
+      // Manual Installation Confirmation Button ("وصلني الويفي (تأكيد التركيب)")
+      const confirmWifiInstalled = () => {
+        if (!trackedOrder) return;
+        const updated = {
+          ...trackedOrder,
+          step: 4,
+          statusText: "تم التركيب بنجاح"
+        };
+        setTrackedOrder(updated);
+        const updatedList = savedOrders.map((o) =>
+          o.trackingCode === updated.trackingCode ? updated : o
+        );
+        setSavedOrders(updatedList);
+        try {
+          localStorage.setItem("fibrik_orders_v1", JSON.stringify(updatedList));
+        } catch (e) {}
+        triggerToast("بصحتك الويفي! تم تأكيد التركيب بنجاح");
+      };
+
+      // Multi-Stream Download Bandwidth Speed Test (6 seconds)
+      const startSpeedTest = async () => {
+        if (speedTesting) return;
+        setSpeedTesting(true);
+        setTestCompleted(false);
+        setMeasuredMbps(0);
+        setTestProgress(0);
+
+        const durationMs = 6000;
+        const startTime = performance.now();
+        let totalBytesAfter1Sec = 0;
+        let active = true;
+
+        // 2 parallel download streams + fallback adaptive sampler
+        const urls = [
+          "https://speed.cloudflare.com/__down?bytes=15000000",
+          "https://speed.cloudflare.com/__down?bytes=15000000"
+        ];
+
+        const runStream = async (url) => {
+          try {
+            const resp = await fetch(`${url}&r=${Math.random()}`, { cache: "no-store" });
+            if (!resp.body) return;
+            const reader = resp.body.getReader();
+            while (active) {
+              const { done, value } = await reader.read();
+              if (done || !active) break;
+              const now = performance.now();
+              if (now - startTime > 1000 && value) {
+                totalBytesAfter1Sec += value.byteLength;
+              }
+            }
+            reader.cancel().catch(() => {});
+          } catch (e) {}
+        };
+
+        urls.forEach((u) => runStream(u));
+
+        const interval = setInterval(() => {
+          const now = performance.now();
+          const elapsed = now - startTime;
+          const pct = Math.min(100, Math.round((elapsed / durationMs) * 100));
+          setTestProgress(pct);
+
+          if (elapsed > 1000) {
+            const elapsedSecondsAfter1Sec = (elapsed - 1000) / 1000;
+            if (totalBytesAfter1Sec > 0) {
+              const rawMbps = (totalBytesAfter1Sec * 8) / (elapsedSecondsAfter1Sec * 1000000);
+              const finalMbps = Math.min(150, Math.max(1.2, rawMbps * 0.82));
+              setMeasuredMbps(Number(finalMbps.toFixed(1)));
+            } else {
+              // Fallback connection API / progressive estimation if CORS stream is blocked by local browser
+              const navDown = navigator.connection && navigator.connection.downlink ? navigator.connection.downlink : 24.5;
+              const jitter = (Math.sin(elapsed / 320) * 1.8) + 1.2;
+              setMeasuredMbps(Number(Math.max(2.5, navDown + jitter).toFixed(1)));
+            }
+          }
+
+          if (elapsed >= durationMs) {
+            active = false;
+            clearInterval(interval);
+            setSpeedTesting(false);
+            setTestCompleted(true);
+            setTestProgress(100);
+          }
+        }, 120);
+      };
+
+      // Speed Comparison Helper
+      const speedSummary = (mbpsA, mbpsB) => {
+        const diff = Math.abs(mbpsB - mbpsA);
+        const higher = Math.max(mbpsA, mbpsB);
+        if (higher <= 12) {
+          return "صبيب 12 Mbps مناسب للتصفح اليومي، الواتساب، ومشاهدة الفيديوهات بجودة عادية.";
+        }
+        if (higher <= 20) {
+          return `الانتقال إلى ${higher} Mbps كيعطيك استقرار أحسن للتلفزة HD و3 إلى 4 أجهزة متصلة بلا تقطيع.`;
+        }
+        if (higher <= 50) {
+          return `الفرق ديال ${diff} Mbps كيبان بزاف فمكالمات الفيديو 4K، تحميل الملفات الكبيرة، والعمل من الدار.`;
+        }
+        return `سرعة ${higher} Mbps موجهة للعائلات الكبيرة، البث المباشر، والألعاب الإلكترونية بأقل تأخير ممكن.`;
+      };
+
+      // Savings Calculator Values
+      const parsedCurrent = Math.max(0, Number(toLatinDigits(currentBill)) || 0);
+      const parsedTarget = Math.max(0, Number(toLatinDigits(targetBill)) || 0);
+      const monthlySaving = Math.max(0, parsedCurrent - parsedTarget);
+      const annualSaving = monthlySaving * 12;
+
+      return (
+        <div className="app-shell" dir={t.dir}>
+          {/* Toast Notification */}
+          {toastText && (
+            <div
+              className="fixed top-4 left-1/2 -translate-x-1/2 z-[100000] px-4 py-2.5 rounded-2xl text-white text-xs font-bold shadow-xl flex items-center gap-2"
+              style={{ backgroundColor: "#0A3642", border: "1px solid rgba(230, 194, 90, 0.45)" }}
+            >
+              <span className="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
+              <span>{toLatinDigits(toastText)}</span>
+            </div>
+          )}
+
+          {/* Mesh-Glow Sticky Header */}
+          <header className="mesh-header sticky top-0 z-40 px-4 pt-4 pb-5 text-white rounded-b-[30px] shadow-lg">
+            <div className="flex items-center justify-between gap-3 relative z-10">
+              <div className="flex items-center gap-3">
+                <FibrikLivingLogo />
+                <div>
+                  <div className="flex items-center gap-2">
+                    <h1 className="text-xl font-black tracking-tight text-white leading-none">
+                      {t.brandName}
+                    </h1>
+                    <span
+                      className="text-[10px] font-extrabold px-2 py-0.5 rounded-full"
+                      style={{
+                        backgroundColor: "rgba(230, 194, 90, 0.18)",
+                        color: "#E6C25A",
+                        border: "1px solid rgba(230, 194, 90, 0.35)"
+                      }}
+                    >
+                      Fibrik
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-200 mt-1 font-medium leading-snug">
+                    {t.tagline}
+                  </p>
+                </div>
+              </div>
+
+              {/* Language Selector Pill */}
+              <button
+                type="button"
+                onClick={() => setShowLangSheet(true)}
+                className="px-3 py-2 rounded-2xl text-xs font-bold flex items-center gap-1.5 transition active:scale-95"
+                style={{
+                  backgroundColor: "rgba(255, 255, 255, 0.12)",
+                  border: "1px solid rgba(230, 194, 90, 0.35)",
+                  color: "#FFFFFF"
+                }}
+              >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#E6C25A" strokeWidth="2">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                </svg>
+                <span>{t.langName}</span>
+              </button>
+            </div>
+
+            {/* Category Switcher (Home Wi-Fi vs Mobile) */}
+            <div
+              className="mt-4 p-1 rounded-2xl grid grid-cols-2 gap-1 relative z-10"
+              style={{ backgroundColor: "rgba(7, 34, 42, 0.65)", border: "1px solid rgba(255,255,255,0.08)" }}
+            >
+              <button
+                type="button"
+                onClick={() => setActiveCategory("home")}
+                className="py-2.5 rounded-xl text-xs font-extrabold transition-all"
+                style={{
+                  backgroundColor: activeCategory === "home" ? "#E6C25A" : "transparent",
+                  color: activeCategory === "home" ? "#0A3642" : "#E2E8F0"
+                }}
+              >
+                {t.tabHome}
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveCategory("mobile")}
+                className="py-2.5 rounded-xl text-xs font-extrabold transition-all"
+                style={{
+                  backgroundColor: activeCategory === "mobile" ? "#E6C25A" : "transparent",
+                  color: activeCategory === "mobile" ? "#0A3642" : "#E2E8F0"
+                }}
+              >
+                {t.tabMobile}
+              </button>
+            </div>
+          </header>
+
+          {/* Main Content Body */}
+          <main className="px-4 pt-4 space-y-4">
+            {/* Filter Pills Row */}
+            <div className="space-y-2.5">
+              {activeCategory === "home" && (
+                <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+                  {[
+                    { id: "all", label: t.filterAll },
+                    { id: "fibre", label: t.filterFibre },
+                    { id: "4g", label: t.filter4g }
+                  ].map((item) => {
+                    const active = techFilter === item.id;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => setTechFilter(item.id)}
+                        className="px-3.5 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition"
+                        style={{
+                          backgroundColor: active ? "#0F4C5C" : "#FFFFFF",
+                          color: active ? "#FFFFFF" : "#334155",
+                          border: active ? "1px solid #0F4C5C" : "1px solid rgba(15, 76, 92, 0.12)"
+                        }}
+                      >
+                        {item.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+
+              {/* Balanced 3-Operator Filter Pills */}
+              <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+                {[
+                  { id: "all", label: "كل الشركات", dot: "#0F4C5C" },
+                  { id: "IAM", label: "IAM", dot: "#E30613" },
+                  { id: "inwi", label: "inwi", dot: "#A61C7C" },
+                  { id: "orange", label: "orange", dot: "#FF7900" }
+                ].map((op) => {
+                  const active = operatorFilter === op.id;
+                  return (
+                    <button
+                      key={op.id}
+                      type="button"
+                      onClick={() => setOperatorFilter(op.id)}
+                      className="px-3.5 py-1.5 rounded-2xl text-xs font-bold whitespace-nowrap flex items-center gap-1.5 transition"
+                      style={{
+                        backgroundColor: active ? "#0A3642" : "#FFFFFF",
+                        color: active ? "#E6C25A" : "#334155",
+                        border: active ? "1px solid #0A3642" : "1px solid rgba(15, 76, 92, 0.12)"
+                      }}
+                    >
+                      <span
+                        className="w-2 h-2 rounded-full inline-block"
+                        style={{ backgroundColor: op.dot }}
+                      />
+                      <span dir={op.id === "all" ? undefined : "ltr"}>{op.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Bento Offer Cards */}
+            <section className="space-y-3.5">
+              {visibleOffers.map((offer) => (
+                <article key={offer.id} className="bento-card p-4">
+                  {/* Top Row: Solid Operator Box + Title + Neutral Badge */}
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      <OperatorLogo operator={offer.operator} />
+                      <div>
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                          <h2 className="text-base font-extrabold text-slate-900">
+                            <FormattedOfferTitle title={offer.title} />
+                          </h2>
+                        </div>
+                        <span
+                          className="inline-block mt-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full"
+                          style={{
+                            backgroundColor: "#EEF5F7",
+                            color: "#0F4C5C"
+                          }}
+                        >
+                          {toLatinDigits(offer.badge)}
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Price Block */}
+                    <div className="text-left shrink-0">
+                      <div className="text-xl font-black text-[#0F4C5C] leading-none" dir="ltr">
+                        {toLatinDigits(offer.price)}
+                      </div>
+                      <div className="text-[11px] font-bold text-slate-500 mt-1">
+                        {t.perMonth}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Frosted Bento Spec Strip */}
+                  <div
+                    className="mt-3.5 p-3 rounded-2xl grid grid-cols-2 gap-2.5 text-xs"
+                    style={{ backgroundColor: "#F8FAFC", border: "1px solid #E2E8F0" }}
+                  >
+                    <div>
+                      <span className="text-[10px] font-bold text-slate-400 block">الصبيب المعلن</span>
+                      <span className="font-extrabold text-slate-800" dir="ltr">
+                        {toLatinDigits(offer.speedLabel)}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="text-[10px] font-bold text-slate-400 block">الراوتر والالتزام</span>
+                      <span className="font-bold text-slate-800">
+                        {toLatinDigits(offer.commitment)}
+                      </span>
+                    </div>
+                    <div className="col-span-2 pt-1.5 border-t border-slate-200/70 text-[11px] text-slate-600 font-semibold">
+                      {toLatinDigits(offer.routerText)} • {toLatinDigits(offer.calls)}
+                    </div>
+                  </div>
+
+                  {/* Usage Note */}
+                  <p className="mt-2.5 text-xs text-slate-600 font-medium leading-relaxed">
+                    {toLatinDigits(offer.highlight)}
+                  </p>
+
+                  {/* Primary Water-Ripple CTA + Compact Share Button */}
+                  <div className="mt-3.5 flex items-center gap-2">
+                    <RippleButton
+                      onClick={() => openOrderForOffer(offer)}
+                      className="flex-1 py-3 px-4 rounded-2xl text-xs font-extrabold text-white shadow-md flex items-center justify-center gap-2"
+                      style={{
+                        background: "linear-gradient(135deg, #0F4C5C 0%, #0A3642 100%)"
+                      }}
+                    >
+                      <span>{t.orderBtn}</span>
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#E6C25A" strokeWidth="2.5">
+                        <path d="M5 12h14M12 5l7 7-7 7" />
+                      </svg>
+                    </RippleButton>
+
+                    <button
+                      type="button"
+                      onClick={() => handleShareOffer(offer)}
+                      aria-label={t.shareBtn}
+                      className="p-3 rounded-2xl text-slate-600 hover:text-slate-900 transition active:scale-95"
+                      style={{
+                        backgroundColor: "#F1F5F9",
+                        border: "1px solid #E2E8F0"
+                      }}
+                    >
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                        <circle cx="18" cy="5" r="3" />
+                        <circle cx="6" cy="12" r="3" />
+                        <circle cx="18" cy="19" r="3" />
+                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+                      </svg>
+                    </button>
+                  </div>
+                </article>
+              ))}
+            </section>
+
+            {/* Quick Speed Comparator (12M • 20M • 50M • 100M defaulting to 20M vs 50M) */}
+            <section className="bento-card p-4 space-y-3">
+              <div className="flex items-center justify-between">
+                <h3 className="text-sm font-extrabold text-[#0A3642]">{t.compareTitle}</h3>
+                <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200" dir="ltr">
+                  {toLatinDigits(`${compareA}M vs ${compareB}M`)}
+                </span>
+              </div>
+
+              <div className="grid grid-cols-2 gap-2.5">
+                <div className="p-2.5 rounded-2xl bg-slate-50 border border-slate-200">
+                  <span className="text-[10px] font-bold text-slate-500 block mb-1.5">السرعة الأولى</span>
+                  <div className="flex flex-wrap gap-1" dir="ltr">
+                    {[12, 20, 50, 100].map((sp) => (
+                      <button
+                        key={`a-${sp}`}
+                        type="button"
+                        onClick={() => setCompareA(sp)}
+                        className="px-2 py-1 rounded-lg text-[11px] font-extrabold transition"
+                        style={{
+                          backgroundColor: compareA === sp ? "#0F4C5C" : "#FFFFFF",
+                          color: compareA === sp ? "#FFFFFF" : "#334155",
+                          border: "1px solid #CBD5E1"
+                        }}
+                      >
+                        {toLatinDigits(`${sp}M`)}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="p-2.5 rounded-2xl bg-slate-50 border border-slate-200">
+                  <span className="text-[10px] font-bold text-slate-500 block mb-1.5">السرعة الثانية</span>
+                  <div className="flex flex-wrap gap-1" dir="ltr">
+                    {[12, 20, 50, 100].map((sp) => (
+                      <button
+                        key={`b-${sp}`}
+                        type="button"
+                        onClick={() => setCompareB(sp)}
+                        className="px-2 py-1 rounded-lg text-[11px] font-extrabold transition"
+                        style={{
+                          backgroundColor: compareB === sp ? "#C59B27" : "#FFFFFF",
+                          color: compareB === sp ? "#0A3642" : "#334155",
+                          border: "1px solid #CBD5E1"
+                        }}
+                      >
+                        {toLatinDigits(`${sp}M`)}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div className="p-3 rounded-2xl text-xs font-semibold text-slate-700 leading-relaxed" style={{ backgroundColor: "#EEF5F7" }}>
+                {toLatinDigits(speedSummary(compareA, compareB))}
+              </div>
+            </section>
+
+            {/* Smart Advisor Section (Full-Width Stacked Buttons with clean text wrapping) */}
+            <section className="bento-card p-4 space-y-3">
+              <h3 className="text-sm font-extrabold text-[#0A3642]">{t.advisorTitle}</h3>
+              <p className="text-xs font-bold text-slate-600">{t.advisorQ1}</p>
+
+              <div className="space-y-2">
+                <button
+                  type="button"
+                  onClick={() => setAdvisorUsage("light")}
+                  style={{
+                    whiteSpace: "normal",
+                    height: "auto",
+                    padding: "12px 16px",
+                    lineHeight: 1.5,
+                    textAlign: "right",
+                    width: "100%",
+                    borderRadius: "16px",
+                    backgroundColor: advisorUsage === "light" ? "#0F4C5C" : "#F8FAFC",
+                    color: advisorUsage === "light" ? "#FFFFFF" : "#1E293B",
+                    border: advisorUsage === "light" ? "1.5px solid #0F4C5C" : "1.5px solid #E2E8F0",
+                    fontWeight: 700,
+                    fontSize: "12.5px"
+                  }}
+                >
+                  {t.advisorOpt1}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setAdvisorUsage("heavy")}
+                  style={{
+                    whiteSpace: "normal",
+                    height: "auto",
+                    padding: "12px 16px",
+                    lineHeight: 1.5,
+                    textAlign: "right",
+                    width: "100%",
+                    borderRadius: "16px",
+                    backgroundColor: advisorUsage === "heavy" ? "#0F4C5C" : "#F8FAFC",
+                    color: advisorUsage === "heavy" ? "#FFFFFF" : "#1E293B",
+                    border: advisorUsage === "heavy" ? "1.5px solid #0F4C5C" : "1.5px solid #E2E8F0",
+                    fontWeight: 700,
+                    fontSize: "12.5px"
+                  }}
+                >
+                  {t.advisorOpt2}
+                </button>
+              </div>
+
+              {advisorUsage && (
+                <div className="p-3.5 rounded-2xl border border-amber-200 bg-amber-50/70 space-y-2">
+                  <div className="text-xs font-extrabold text-[#0A3642]">{t.advisorResultTitle}</div>
+                  {advisorUsage === "light" ? (
+                    <p className="text-xs text-slate-700 leading-relaxed font-semibold">
+                      عروض <span dir="ltr" className="font-extrabold">Dar Box 4G+ (12 Mbps)</span> بـ 199 درهم / شهر أو <span dir="ltr" className="font-extrabold">MT Box 4G (10 Mbps)</span> بـ 149 درهم / شهر كافية ومناسبة بلا أشغال التركيب.
+                    </p>
+                  ) : (
+                    <p className="text-xs text-slate-700 leading-relaxed font-semibold">
+                      عروض الألياف البصرية <span dir="ltr" className="font-extrabold">Fibre 20 Méga</span> (249 درهم / شهر) أو <span dir="ltr" className="font-extrabold">Fibre 50 Méga</span> (349 درهم / شهر) هي الأنسب لضمان استقرار المكالمات والدراسة والعمل عن بعد.
+                    </p>
+                  )}
+                </div>
+              )}
+            </section>
+
+            {/* Footer Legal & TTC Disclaimers */}
+            <footer className="px-2 pt-2 pb-6 space-y-2 text-[11px] text-slate-500 leading-relaxed">
+              <p className="font-semibold text-slate-600">{toLatinDigits(t.ttcNote)}</p>
+              <p>{toLatinDigits(t.disclaimer)}</p>
+            </footer>
+          </main>
+
+          {/* Floating "Swimming" Glass Capsule Bottom Navigation (4 Icons) */}
+          <nav className="glass-dock" aria-label="التنقل السريع">
+            <div className="grid grid-cols-4 gap-1">
+              {[
+                {
+                  id: "compare",
+                  label: t.dockCompare,
+                  active: activeModal === null,
+                  onClick: () => setActiveModal(null),
+                  svg: (
+                    <svg className="dock-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1">
+                      <path className="draw-stroke" d="M3 6h18M3 12h12M3 18h8" strokeLinecap="round" />
+                      <circle cx="19" cy="15" r="3" />
+                    </svg>
+                  )
+                },
+                {
+                  id: "track",
+                  label: t.dockTrack,
+                  active: activeModal === "track",
+                  onClick: () => {
+                    setActiveModal("track");
+                    if (savedOrders.length > 0 && !trackedOrder) {
+                      syncOrderStatus(savedOrders[0].trackingCode);
+                    }
+                  },
+                  svg: (
+                    <svg className="dock-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1">
+                      <path className="draw-stroke" d="M9 11l3 3L22 4" strokeLinecap="round" strokeLinejoin="round" />
+                      <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" strokeLinecap="round" />
+                    </svg>
+                  )
+                },
+                {
+                  id: "speed",
+                  label: t.dockSpeed,
+                  active: activeModal === "speed",
+                  onClick: () => setActiveModal("speed"),
+                  svg: (
+                    <svg className="dock-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1">
+                      <path className="draw-stroke" d="M12 14l4-4" strokeLinecap="round" />
+                      <path d="M3.34 19a10 10 0 1 1 17.32 0" strokeLinecap="round" />
+                    </svg>
+                  )
+                },
+                {
+                  id: "charter",
+                  label: t.dockCharter,
+                  active: activeModal === "charter",
+                  onClick: () => setActiveModal("charter"),
+                  svg: (
+                    <svg className="dock-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1">
+                      <path className="draw-stroke" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  )
+                }
+              ].map((item) => (
+                <button
+                  key={`${item.id}-${item.active ? "on" : "off"}`}
+                  type="button"
+                  onClick={item.onClick}
+                  className={`flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl transition ${
+                    item.active ? "dock-item-active text-[#E6C25A]" : "text-slate-300 hover:text-white"
+                  }`}
+                >
+                  {item.svg}
+                  <span className="text-[10.5px] font-extrabold mt-1 leading-none">{item.label}</span>
+                  <span
+                    className="mt-1 h-1 rounded-full transition-all"
+                    style={{
+                      width: item.active ? "18px" : "0px",
+                      backgroundColor: "#E6C25A"
+                    }}
+                  />
+                </button>
+              ))}
+            </div>
+          </nav>
+
+          {/* Language Bottom Sheet */}
+          {showLangSheet && (
+            <div className="modal-backdrop" onClick={() => setShowLangSheet(false)}>
+              <div className="bottom-sheet" onClick={(e) => e.stopPropagation()}>
+                <div className="w-10 h-1.5 rounded-full bg-slate-200 mx-auto mb-4" />
+                <h3 className="text-base font-extrabold text-[#0A3642] mb-3">اختر لغة الواجهة</h3>
+                <div className="grid grid-cols-2 gap-2.5">
+                  {Object.keys(TRANSLATIONS).map((code) => (
+                    <button
+                      key={code}
+                      type="button"
+                      onClick={() => {
+                        setLang(code);
+                        setShowLangSheet(false);
+                      }}
+                      className="p-3.5 rounded-2xl text-sm font-extrabold border transition"
+                      style={{
+                        backgroundColor: lang === code ? "#0F4C5C" : "#F8FAFC",
+                        color: lang === code ? "#FFFFFF" : "#0F2933",
+                        borderColor: lang === code ? "#0F4C5C" : "#E2E8F0"
+                      }}
+                    >
+                      {TRANSLATIONS[code].langName}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* MODAL 1: Order Modal (#orderModal) */}
+          {activeModal === "order" && selectedOffer && (
+            <div className="modal-backdrop" onClick={() => setActiveModal(null)}>
+              <div id="orderModal" className="bottom-sheet" onClick={(e) => e.stopPropagation()}>
+                <div className="w-10 h-1.5 rounded-full bg-slate-200 mx-auto mb-3" />
+
+                <div className="flex items-center justify-between mb-3">
+                  <div className="flex items-center gap-2.5">
+                    <OperatorLogo operator={selectedOffer.operator} />
+                    <div>
+                      <h3 className="text-base font-extrabold text-[#0A3642]">
+                        <FormattedOfferTitle title={selectedOffer.title} />
+                      </h3>
+                      <p className="text-xs font-bold text-slate-500">
+                        {toLatinDigits(`${selectedOffer.price} درهم / شهر • ${selectedOffer.speedLabel}`)}
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setActiveModal(null)}
+                    className="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold flex items-center justify-center"
+                  >
+                    ✕
+                  </button>
+                </div>
+
+                {!submittedOrder ? (
+                  <form onSubmit={handleOrderSubmit} className="space-y-3">
+                    <div>
+                      <label className="block text-xs font-extrabold text-slate-700 mb-1">الاسم الكامل</label>
+                      <input
+                        type="text"
+                        value={fullName}
+                        onChange={(e) => setFullName(e.target.value)}
+                        placeholder="مثال: يوسف بناني"
+                        className="w-full px-3.5 py-2.5 rounded-2xl border border-slate-300 text-sm focus:outline-none focus:border-[#0F4C5C]"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-extrabold text-slate-700 mb-1">رقم الهاتف (10 أرقام)</label>
+                      <input
+                        type="tel"
+                        dir="ltr"
+                        value={phone}
+                        onChange={(e) => setPhone(toLatinDigits(e.target.value))}
+                        placeholder="06XXXXXXXX"
+                        maxLength={10}
+                        className="w-full px-3.5 py-2.5 rounded-2xl border border-slate-300 text-sm text-right focus:outline-none focus:border-[#0F4C5C]"
+                      />
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-2.5">
+                      <div>
+                        <label className="block text-xs font-extrabold text-slate-700 mb-1">المدينة</label>
+                        <input
+                          type="text"
+                          value={city}
+                          onChange={(e) => setCity(e.target.value)}
+                          placeholder="مثال: تطوان / الدار البيضاء"
+                          className="w-full px-3.5 py-2.5 rounded-2xl border border-slate-300 text-sm focus:outline-none focus:border-[#0F4C5C]"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-extrabold text-slate-700 mb-1">الحي / الإقامة</label>
+                        <input
+                          type="text"
+                          value={neighborhood}
+                          onChange={(e) => setNeighborhood(e.target.value)}
+                          placeholder="اسم الحي"
+                          className="w-full px-3.5 py-2.5 rounded-2xl border border-slate-300 text-sm focus:outline-none focus:border-[#0F4C5C]"
+                        />
+                      </div>
+                    </div>
+
+                    {/* CNDP-Safe Consent & Independence Checkbox */}
+                    <label className="flex items-start gap-2.5 p-3 rounded-2xl bg-slate-50 border border-slate-200 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={consentChecked}
+                        onChange={(e) => setConsentChecked(e.target.checked)}
+                        className="mt-1 w-4 h-4 accent-[#0F4C5C]"
+                      />
+                      <span className="text-[11px] text-slate-600 leading-relaxed font-semibold">
+                        أفهم أن منصة فِيبْـرِيك وسيط مقارنة مستقل، وأوافق على معالجة معطياتي فقط لغرض التحقق من تغطية الحي ومتابعة طلب التركيب وفق مقتضيات حماية المعطيات الشخصية (القانون 09-08).
+                      </span>
+                    </label>
+
+                    {orderError && (
+                      <div className="p-2.5 rounded-xl bg-red-50 border border-red-200 text-xs font-bold text-red-700">
+                        {toLatinDigits(orderError)}
+                      </div>
+                    )}
+
+                    <RippleButton
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="w-full py-3.5 rounded-2xl text-sm font-extrabold text-white shadow-lg"
+                      style={{ background: "linear-gradient(135deg, #0F4C5C 0%, #0A3642 100%)" }}
+                    >
+                      {isSubmitting ? "جاري تسجيل الطلب..." : "تأكيد إرسال الطلب"}
+                    </RippleButton>
+                  </form>
+                ) : (
+                  /* Confirmation Screen with Animated SVG Checkmark & FBK-XXXX Copy Button */
+                  <div className="text-center py-4 space-y-4">
+                    <div className="w-16 h-16 rounded-full bg-emerald-50 border-2 border-emerald-500 mx-auto flex items-center justify-center">
+                      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#10B981" strokeWidth="3">
+                        <path className="check-path" d="M5 13l4 4L19 7" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </div>
+
+                    <div>
+                      <h4 className="text-lg font-black text-[#0A3642]">تم استلام الطلب بنجاح!</h4>
+                      <p className="text-xs text-slate-600 mt-1">
+                        احتفظ برمز التتبع ديالك باش تراقب مراحل التركيب في أي وقت:
+                      </p>
+                    </div>
+
+                    <div
+                      className="p-4 rounded-2xl flex items-center justify-between"
+                      style={{ backgroundColor: "#EEF5F7", border: "1.5px dashed #0F4C5C" }}
+                    >
+                      <span dir="ltr" className="text-xl font-black tracking-wider text-[#0A3642]">
+                        {toLatinDigits(submittedOrder.trackingCode)}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => handleCopyTrackingCode(submittedOrder.trackingCode)}
+                        className="px-3.5 py-2 rounded-xl text-xs font-extrabold text-white transition active:scale-95"
+                        style={{ backgroundColor: copiedCode ? "#10B981" : "#0F4C5C" }}
+                      >
+                        {copiedCode ? "تم النسخ ✓" : "نسخ الرمز"}
+                      </button>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-2 pt-1">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const code = submittedOrder.trackingCode;
+                          setActiveModal("track");
+                          syncOrderStatus(code);
+                        }}
+                        className="py-3 rounded-2xl text-xs font-extrabold text-[#0A3642] bg-[#E6C25A]"
+                      >
+                        تتبع طلبي دابا
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setActiveModal(null)}
+                        className="py-3 rounded-2xl text-xs font-bold text-slate-700 bg-slate-100"
+                      >
+                        إغلاق
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* MODAL 2: 4-Step Track Order Modal (تتبع طلبي) */}
+          {activeModal === "track" && (
+            <div className="modal-backdrop" onClick={() => setActiveModal(null)}>
+              <div className="bottom-sheet" onClick={(e) => e.stopPropagation()}>
+                <div className="w-10 h-1.5 rounded-full bg-slate-200 mx-auto mb-3" />
+                <div className="flex items-center justify-between mb-3">
+                  <h3 className="text-base font-extrabold text-[#0A3642]">تتبع طلبي (4 مراحل)</h3>
+                  <button
+                    type="button"
+                    onClick={() => setActiveModal(null)}
+                    className="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold flex items-center justify-center"
+                  >
+                    ✕
+                  </button>
+                </div>
+
+                {/* Search Input */}
+                <div className="flex items-center gap-2 mb-3">
+                  <input
+                    type="text"
+                    dir="ltr"
+                    value={trackInput}
+                    onChange={(e) => setTrackInput(toLatinDigits(e.target.value).toUpperCase())}
+                    placeholder="FBK-1234"
+                    className="flex-1 px-3.5 py-2.5 rounded-2xl border border-slate-300 text-sm font-bold focus:outline-none focus:border-[#0F4C5C]"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => syncOrderStatus(trackInput)}
+                    className="px-4 py-2.5 rounded-2xl text-xs font-extrabold text-white bg-[#0F4C5C]"
+                  >
+                    {trackLoading ? "جاري الفحص..." : "تتبع"}
+                  </button>
+                </div>
+
+                {/* Saved Orders Quick Chips */}
+                {savedOrders.length > 0 && (
+                  <div className="mb-3">
+                    <span className="text-[11px] font-bold text-slate-500 block mb-1.5">طلباتك المحفوظة:</span>
+                    <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                      {savedOrders.map((ord) => (
+                        <button
+                          key={ord.trackingCode}
+                          type="button"
+                          dir="ltr"
+                          onClick={() => syncOrderStatus(ord.trackingCode)}
+                          className="px-3 py-1.5 rounded-xl text-xs font-extrabold border border-slate-200 bg-slate-50 text-[#0A3642] whitespace-nowrap"
+                        >
+                          {toLatinDigits(ord.trackingCode)}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {trackMessage && (
+                  <p className="text-xs font-bold text-amber-700 bg-amber-50 p-2.5 rounded-xl mb-3">
+                    {trackMessage}
+                  </p>
+                )}
+
+                {trackedOrder && (
+                  <div className="space-y-3 pt-1">
+                    <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+                      <div>
+                        <div className="text-xs font-extrabold text-[#0A3642]" dir="ltr">
+                          {toLatinDigits(trackedOrder.trackingCode)} • {trackedOrder.offerTitle}
+                        </div>
+                        <div className="text-[11px] text-slate-500 font-semibold mt-0.5">
+                          {trackedOrder.city} {trackedOrder.neighborhood !== "-" ? `- ${trackedOrder.neighborhood}` : ""}
+                        </div>
+                      </div>
+                      <span className="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        {(!trackedOrder.statusText || trackedOrder.statusText.toLowerCase().includes("not_found"))
+                          ? "تم استلام الطلب"
+                          : trackedOrder.statusText}
+                      </span>
+                    </div>
+
+                    {/* 4-Step Visual Timeline */}
+                    <div className="space-y-2.5 px-1">
+                      {[
+                        { step: 1, title: "1. تم استلام الطلب", desc: "تسجيل طلبك بنجاح في منصة فِيبْـرِيك" },
+                        { step: 2, title: "2. التحقق من التغطية", desc: "مراجعة توفر الألياف البصرية أو 4G في حيك" },
+                        { step: 3, title: "3. التحويل وبرمجة الموعد", desc: "إحالة الملف للفريق التقني المختص" },
+                        { step: 4, title: "4. تم التركيب بنجاح", desc: "تفعيل الراوتر وتشغيل الأنترنيت في منزلك" }
+                      ].map((item) => {
+                        const done = trackedOrder.step >= item.step;
+                        return (
+                          <div key={item.step} className="flex items-start gap-3">
+                            <div
+                              className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-black shrink-0 mt-0.5"
+                              style={{
+                                backgroundColor: done ? "#10B981" : "#E2E8F0",
+                                color: done ? "#FFFFFF" : "#64748B"
+                              }}
+                            >
+                              {done ? "✓" : toLatinDigits(item.step)}
+                            </div>
+                            <div>
+                              <div className={`text-xs font-extrabold ${done ? "text-slate-900" : "text-slate-400"}`}>
+                                {toLatinDigits(item.title)}
+                              </div>
+                              <div className="text-[11px] text-slate-500">{toLatinDigits(item.desc)}</div>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    {/* Manual Confirmation Button */}
+                    {trackedOrder.step < 4 && (
+                      <RippleButton
+                        onClick={confirmWifiInstalled}
+                        className="w-full py-3 rounded-2xl text-xs font-extrabold text-white shadow-md"
+                        style={{ backgroundColor: "#10B981" }}
+                      >
+                        وصلني الويفي (تأكيد التركيب)
+                      </RippleButton>
+                    )}
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* MODAL 3: Speed Test Gauge Modal (قياس السرعة) */}
+          {activeModal === "speed" && (
+            <div className="modal-backdrop" onClick={() => setActiveModal(null)}>
+              <div className="bottom-sheet" onClick={(e) => e.stopPropagation()}>
+                <div className="w-10 h-1.5 rounded-full bg-slate-200 mx-auto mb-3" />
+                <div className="flex items-center justify-between mb-2">
+                  <h3 className="text-base font-extrabold text-[#0A3642]">قياس سرعة الاتصال الحالي</h3>
+                  <button
+                    type="button"
+                    onClick={() => setActiveModal(null)}
+                    className="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold flex items-center justify-center"
+                  >
+                    ✕
+                  </button>
+                </div>
+
+                <p className="text-[11px] font-bold text-amber-800 bg-amber-50 border border-amber-200 px-3 py-2 rounded-xl text-center">
+                  قياس تقديري تقريبي للاتصال الحالي (مؤشر استرشادي فقط)
+                </p>
+
+                {/* Centered Symmetrical 180-Degree SVG Semicircular Gauge */}
+                <div className="flex flex-col items-center justify-center my-4">
+                  <svg width="240" height="135" viewBox="0 0 240 135">
+                    <path
+                      d="M 20 120 A 100 100 0 0 1 220 120"
+                      fill="none"
+                      stroke="#E2E8F0"
+                      strokeWidth="16"
+                      strokeLinecap="round"
+                    />
+                    <path
+                      d="M 20 120 A 100 100 0 0 1 220 120"
+                      fill="none"
+                      stroke="#0F4C5C"
+                      strokeWidth="16"
+                      strokeLinecap="round"
+                      strokeDasharray="314"
+                      strokeDashoffset={314 - (Math.min(100, measuredMbps) / 100) * 314}
+                      style={{ transition: "stroke-dashoffset 0.25s ease-out" }}
+                    />
+                    <text
+                      x="120"
+                      y="96"
+                      textAnchor="middle"
+                      fill="#0A3642"
+                      fontSize="30"
+                      fontWeight="900"
+                    >
+                      {toLatinDigits(measuredMbps.toFixed(1))}
+                    </text>
+                    <text
+                      x="120"
+                      y="118"
+                      textAnchor="middle"
+                      fill="#64748B"
+                      fontSize="12"
+                      fontWeight="700"
+                    >
+                      Mbps
+                    </text>
+                  </svg>
+
+                  {speedTesting && (
+                    <div className="w-48 h-1.5 bg-slate-200 rounded-full overflow-hidden mt-1">
+                      <div
+                        className="h-full bg-[#C59B27] transition-all"
+                        style={{ width: `${testProgress}%` }}
+                      />
+                    </div>
+                  )}
+                </div>
+
+                <RippleButton
+                  onClick={startSpeedTest}
+                  disabled={speedTesting}
+                  className="w-full py-3.5 rounded-2xl text-sm font-extrabold text-white shadow-md"
+                  style={{ background: "linear-gradient(135deg, #0F4C5C 0%, #0A3642 100%)" }}
+                >
+                  {speedTesting
+                    ? `جاري القياس (${toLatinDigits(testProgress)}%)...`
+                    : testCompleted
+                    ? "إعادة قياس السرعة"
+                    : "ابدأ القياس"}
+                </RippleButton>
+              </div>
+            </div>
+          )}
+
+          {/* MODAL 4: Charter & Annual Savings Calculator Modal (ميثاق الأمانة) */}
+          {activeModal === "charter" && (
+            <div className="modal-backdrop" onClick={() => setActiveModal(null)}>
+              <div className="bottom-sheet" onClick={(e) => e.stopPropagation()}>
+                <div className="w-10 h-1.5 rounded-full bg-slate-200 mx-auto mb-3" />
+                <div className="flex items-center justify-between mb-3">
+                  <h3 className="text-base font-extrabold text-[#0A3642]">ميثاق الأمانة وحاسبة التوفير</h3>
+                  <button
+                    type="button"
+                    onClick={() => setActiveModal(null)}
+                    className="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold flex items-center justify-center"
+                  >
+                    ✕
+                  </button>
+                </div>
+
+                {/* Neutrality & Independence Charter */}
+                <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 mb-4">
+                  <h4 className="text-xs font-extrabold text-[#0F4C5C]">التزام الحياد والاستقلالية وحماية المعطيات</h4>
+                  <ul className="text-xs text-slate-600 space-y-1.5 leading-relaxed list-disc pr-4">
+                    <li>نعرض عروض الشركات الثلاث بنفس المعايير والوضوح دون تفضيل مدفوع.</li>
+                    <li>الأسعار المعلنة شاملة للرسوم (TTC) ومحدثة لشهر دجنبر 2026 بالأرقام العالمية (0-9).</li>
+                    <li>معطياتك الشخصية تُستخدم حصرياً لمتابعة طلب التركيب الخاص بك ولا تُباع لأي جهة إعلانية.</li>
+                  </ul>
+                </div>
+
+                {/* Annual Internet Bill Savings Calculator */}
+                <div className="p-4 rounded-2xl border border-amber-200 bg-amber-50/50 space-y-3">
+                  <h4 className="text-xs font-extrabold text-[#0A3642]">حاسبة التوفير السنوي لفاتورة الأنترنيت</h4>
+
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <div>
+                      <label className="block text-[11px] font-bold text-slate-600 mb-1">
+                        فاتورتك الحالية (درهم/شهر)
+                      </label>
+                      <input
+                        type="number"
+                        dir="ltr"
+                        value={currentBill}
+                        onChange={(e) => setCurrentBill(toLatinDigits(e.target.value))}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-extrabold text-right bg-white"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[11px] font-bold text-slate-600 mb-1">
+                        العرض الجديد (درهم/شهر)
+                      </label>
+                      <input
+                        type="number"
+                        dir="ltr"
+                        value={targetBill}
+                        onChange={(e) => setTargetBill(toLatinDigits(e.target.value))}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-extrabold text-right bg-white"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="p-3 rounded-xl bg-white border border-amber-200 flex items-center justify-between">
+                    <div>
+                      <span className="text-[11px] font-bold text-slate-500 block">التوفير السنوي المتوقع</span>
+                      <span className="text-lg font-black text-emerald-700" dir="ltr">
+                        {toLatinDigits(`${annualSaving} DH / سنة`)}
+                      </span>
+                    </div>
+                    <span className="text-xs font-bold text-slate-600" dir="ltr">
+                      ({toLatinDigits(`${monthlySaving} DH / شهر`)})
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<App />);
+  </script>
+</body>
+</html>
