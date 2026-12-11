@@ -1,4 +1,4 @@
-name: Build Android APK
+name: Build Fibrik Android APK
 
 on:
   push:
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  build:
+  build-apk:
     runs-on: ubuntu-latest
 
     steps:
@@ -24,36 +24,38 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Install dependencies and build web assets
+      - name: Build Web App (Auto-detect Vite/React or Single HTML)
         run: |
           if [ -f "package.json" ]; then
+            echo "Detected React/Vite project..."
             npm install --legacy-peer-deps
             npm run build
+            rm -rf www
+            if [ -d "dist" ]; then
+              cp -r dist www
+            elif [ -d "build" ]; then
+              cp -r build www
+            fi
           else
+            echo "Detected single index.html..."
             mkdir -p www
-            cp -r *.html *.css *.js assets icons fonts images manifest.json www/ 2>/dev/null || true
-          fi
-
-      - name: Setup Capacitor and Add Android
-        run: |
-          rm -rf android capacitor.config.ts capacitor.config.js capacitor.config.json
-          if [ ! -f "package.json" ]; then
+            cp index.html www/index.html
             npm init -y
           fi
-          npm install --legacy-peer-deps @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
-          
-          WEB_DIR="www"
-          if [ -d "dist" ]; then WEB_DIR="dist"; elif [ -d "build" ]; then WEB_DIR="build"; fi
-          
-          cat <<EOF > capacitor.config.json
+
+      - name: Setup Capacitor and Android
+        run: |
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 --legacy-peer-deps
+          cat << 'EOF' > capacitor.config.json
           {
-            "appId": "com.zakati.app",
-            "appName": "Zakati",
-            "webDir": "$WEB_DIR"
+            "appId": "com.fibrik.app",
+            "appName": "Fibrik",
+            "webDir": "www",
+            "bundledWebRuntime": false
           }
           EOF
-          
           npx cap add android
+          npx cap sync android
 
       - name: Build Debug APK
         run: |
@@ -64,5 +66,5 @@ jobs:
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Zakati-APK
+          name: Fibrik-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
