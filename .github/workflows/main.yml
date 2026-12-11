@@ -34,16 +34,25 @@ jobs:
             cp -r *.html *.css *.js assets icons fonts images manifest.json www/ 2>/dev/null || true
           fi
 
-      - name: Initialize Capacitor if Android folder is missing
+      - name: Setup Capacitor and Add Android
         run: |
           rm -rf android capacitor.config.ts capacitor.config.js capacitor.config.json
           if [ ! -f "package.json" ]; then
             npm init -y
           fi
-          npm install --legacy-peer-deps @capacitor/core @capacitor/cli @capacitor/android
+          npm install --legacy-peer-deps @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          
           WEB_DIR="www"
           if [ -d "dist" ]; then WEB_DIR="dist"; elif [ -d "build" ]; then WEB_DIR="build"; fi
-          npx cap init "Zakati" "com.zakati.app" --web-dir="$WEB_DIR"
+          
+          cat <<EOF > capacitor.config.json
+          {
+            "appId": "com.zakati.app",
+            "appName": "Zakati",
+            "webDir": "$WEB_DIR"
+          }
+          EOF
+          
           npx cap add android
 
       - name: Build Debug APK
